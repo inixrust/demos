@@ -1,0 +1,19 @@
+services:
+  php:
+    build: .
+    container_name: php-sqlite-app
+    volumes:
+      - .:/var/www/html
+    expose:
+      - "9000"
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-php-sqlite
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
